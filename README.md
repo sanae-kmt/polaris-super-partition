@@ -26,9 +26,13 @@ polaris 出厂是 **Android 9 时代的静态分区**方案：
 
 | 分区 | 原厂大小 | 位置 |
 |---|---|---|
-| `system` | **832 MiB** | sda，占的是 `cust` 的位置 |
-| `vendor` | **256 MiB** | sda，占的是 `cache` 的位置 |
+| `system` | **832 MiB** | sda18（GPT 里的名字是 `cust`，内核叫它 system） |
+| `vendor` | **1 GiB** | sde47（sde 上，ext4） |
 | `super` | **不存在** | — |
+
+> 名字有诈：`sgdisk --print` 看到的是 GPT 里的名字，和内核 `by-name` 不是一套。
+> sda18 在 GPT 里叫 `cust`、在内核里是 system；sda20 叫 `cache`、在内核里是 vendor 的旧位。
+> **改分区表以 sgdisk 打印的数字为准，不要按名字猜。**
 
 而 LineageOS 22.2 / Infinity X 等现代 ROM 的 `updater-script` 会调用：
 
@@ -204,3 +208,4 @@ fastboot reboot bootloader      # 必须重启，否则 fastboot 缓存旧表
 
 - [polaris-sukisu-kernel](https://github.com/sanae-kmt/polaris-sukisu-kernel) —— 刷完 ROM 后编带 SukiSU Nova 的内核
 - [LineageOS polaris 设备页](https://wiki.lineageos.org/devices/polaris/)
+- [English README](README.en.md) —— 本页英文版
