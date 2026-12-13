@@ -1,0 +1,13 @@
+work/
+out/
+*.zip
+Image
+Image.gz
+boot_sukisu.img
+__pycache__/
+
+# 构建产物：vendor/ksu-*.tar.gz 必须随仓库提交（用 ! 例外放行）
+*.tar.gz
+!vendor/*.tar.gz
+upstream/
+artifacts/
